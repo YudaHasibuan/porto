@@ -1,65 +1,82 @@
-import Image from "next/image";
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Skills from '@/components/Skills';
+import Projects from '@/components/Projects';
+import Experience from '@/components/Experience';
+import Footer from '@/components/Footer';
+import ContactForm from '@/components/ContactForm';
 
-export default function Home() {
+import { getProjects } from '@/app/actions/project';
+import { getExperiences } from '@/app/actions/experience';
+import { getAbout } from '@/app/actions/about';
+import { getSkills } from '@/app/actions/skill';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const [projects, experiences, about, skills] = await Promise.all([
+    getProjects(),
+    getExperiences(),
+    getAbout(),
+    getSkills(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+
+      <main className="w-full bg-[#0a0a0a]">
+        <Hero resumeUrl={about?.resumeUrl} />
+        <About data={about} />
+        <Skills skills={skills} />
+        <Projects projects={projects} />
+        <Experience experiences={experiences} />
+
+        {/* ── Contact ── */}
+        <section id="contact" className="section-py w-full bg-[#0a0a0a] relative border-t border-white/5">
+          <div className="section-container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+              <div>
+                <span className="label">05 / Contact</span>
+                <h2 className="text-white mt-4 text-4xl lg:text-5xl">
+                  Let's build something <span className="text-slate-500 italic font-serif font-light">great</span>.
+                </h2>
+                <p className="mt-8 text-slate-400 max-w-lg text-lg leading-relaxed">
+                  I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                </p>
+                
+                <div className="mt-12 space-y-6">
+                  <div className="flex items-center gap-4 text-white group cursor-pointer">
+                    <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-colors">
+                      <span className="text-xl">📧</span>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500 uppercase tracking-widest">Email me at</p>
+                      <p className="font-medium group-hover:text-blue-400 transition-colors">hello@yudahasibuan.com</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 text-white group cursor-pointer">
+                    <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-colors">
+                      <span className="text-xl">📍</span>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500 uppercase tracking-widest">Location</p>
+                      <p className="font-medium group-hover:text-blue-400 transition-colors">Pekanbaru, Indonesia</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-[#111111] border border-white/5 rounded-3xl p-8 lg:p-10 shadow-2xl">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <Footer />
+    </>
   );
 }
